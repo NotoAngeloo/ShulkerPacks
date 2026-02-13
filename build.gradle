@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+group = 'me.angeloo'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenLocal() // your locally built jar
+    mavenCentral()
+    maven { url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    compileOnly("org.spigotmc:spigot-api:1.21.1-R0.1-SNAPSHOT")
+}
+
+
+// Automatically expand plugin.yml with version
+tasks.processResources {
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+// Jar settings
+tasks.jar {
+    archiveBaseName.set("ShulkerPacks")
+    archiveVersion.set(project.version)
+    from(sourceSets.main.output)
+}

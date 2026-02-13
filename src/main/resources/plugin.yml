@@ -1,0 +1,4 @@
+name: ShulkerPacks
+version: '${version}'
+main: me.angeloo.shulkerpacks.ShulkerPacks
+api-version: '1.21'
